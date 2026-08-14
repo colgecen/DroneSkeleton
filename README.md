@@ -6,15 +6,15 @@ pervane için 135° kubbe formlu güvenlik kafesi.
 ## Klasör Yapısı
 
 ```
-scad/
-├── config.scad        # tüm ölçü ve görselleştirme parametreleri
-├── f450_frame.scad    # F450 merkez plakaları (üst + alt)
-├── f450_arms.scad     # çift kat truss kollar + motor yuvaları
-├── landing_gear.scad  # S-eğrili zarif iniş takımı + kayak ayak
-├── prop_cage.scad     # 135° kubbe pervane kafesi (8 parmaklık)
-└── drone.scad         # ana montaj (tüm modüllerin birleşimi)
+config.scad        # tüm ölçü ve görselleştirme parametreleri
+f450_frame.scad    # F450 merkez plakaları (üst + alt)
+f450_arms.scad     # çift kat truss kollar + motor yuvaları
+landing_gear.scad  # S-eğrili zarif iniş takımı + kayak ayak
+prop_cage.scad     # 135° kubbe pervane kafesi (8 parmaklık)
+drone.scad         # ana montaj (tüm modüllerin birleşimi)
+README.md
 
-build/                # OpenSCAD çıktıları (STL / AST / PNG)
+build/             # OpenSCAD çıktıları (STL / AST / PNG)
 ```
 
 ## Özellikler
@@ -37,8 +37,8 @@ ile **manifold** (Simple: yes) olarak doğrulanmıştır:
 
 | Modül          | Süre    | Vertex | Volumes | Simple |
 |----------------|--------:|-------:|--------:|--------|
-| f450_frame.scad|  0:11   |  4 656 |   3     | yes    |
-| f450_arms.scad |  1:19   | 11 780 |   5     | yes    |
+| f450_frame     |  0:11   |  4 656 |   3     | yes    |
+| f450_arms      |  1:19   | 11 780 |   5     | yes    |
 | landing_gear   |  0:55   | 17 876 |   5     | yes    |
 | prop_cage      |  1:45   | 21 985 |  50     | yes    |
 
@@ -48,18 +48,18 @@ Tüm modüller `--export-format=asciistl` ile sorunsuz üretildi.
 
 ```bash
 # Tek modülü görmek için
-openscad scad/f450_frame.scad
+openscad f450_frame.scad
 
 # Tam montajı görmek için
-openscad scad/drone.scad
+openscad drone.scad
 
 # STL export
-openscad --export-format=asciistl -o build/drone.stl scad/drone.scad
+openscad --export-format=asciistl -o build/drone.stl drone.scad
 ```
 
 ## Özelleştirme
 
-Tüm ölçüler `scad/config.scad` içindedir. Önemli parametreler:
+Tüm ölçüler `config.scad` içindedir. Önemli parametreler:
 
 - `cage_top_angle_deg = 135` — kubbe yay açısı (istenen 135°)
 - `cage_spoke_angle   = 135` — parmaklık eğim açısı (yataydan 45° yukarı)
