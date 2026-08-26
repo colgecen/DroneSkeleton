@@ -52,7 +52,7 @@ union() {
         color("black")  battery_plate();
     }
 
-    // --- vibration dampers: 4 in the file, 1 corner subtracted -> 3 + 3 ----
+    // --- vibration dampers: each file already holds a full set of 4 ---------
     color("red")   rail_support();
     color("black") grommet();
 
