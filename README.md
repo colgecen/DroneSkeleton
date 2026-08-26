@@ -41,7 +41,7 @@ Requires **OpenSCAD ≥ 2021.01** · Licensed under **MIT**.
 - Git
 
 ```bash
-git clone https://github.com/<username>/DroneSkeleton.git
+git clone https://github.com/colgecen/DroneSkeleton.git
 cd DroneSkeleton
 ```
 
