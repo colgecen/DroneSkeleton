@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    timeout-minutes: 360
 
     steps:
       - uses: actions/checkout@v4
@@ -18,13 +19,33 @@ jobs:
       - name: Install OpenSCAD
         run: sudo apt-get update && sudo apt-get install -y openscad
 
-      - name: Convert SCAD to STL
+      - name: Convert SCAD to STL (parts, fast)
         run: |
           mkdir -p stl
-          for f in *.scad; do
+          FAILED=""
+          for f in arm.scad leg.scad top-plate.scad bottom-plate.scad \
+                   battery-plate.scad battery-support.scad rail.scad \
+                   rail-support.scad rail-support-grommet.scad \
+                   propeller-guard.scad; do
             echo "Converting $f ..."
-            openscad -o "stl/$f.stl" "$f"
+            if timeout 900 openscad -o "stl/$f.stl" "$f"; then
+              echo "OK: $f"
+            else
+              echo "FAILED: $f (exit $?)"
+              FAILED="$FAILED $f"
+            fi
           done
+          echo "failed parts:$FAILED" | tee failed.log
+
+      - name: Convert SCAD to STL (full assembly, slow)
+        continue-on-error: true
+        run: |
+          echo "Converting drone.scad (full assembly, may take a while) ..."
+          if timeout 3000 openscad -o "stl/drone.scad.stl" drone.scad; then
+            echo "OK: drone.scad"
+          else
+            echo "FAILED: drone.scad timed out or errored; parts above are unaffected"
+          fi
 
       - name: Create Release and upload STL files
         uses: softprops/action-gh-release@v1

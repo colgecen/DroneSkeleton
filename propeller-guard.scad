@@ -88541,3 +88541,7 @@ module propeller_guard_wall(s = 1.0, wall = 60) {
           _pg_rim_sector();
         }
 }
+
+// Top-level render: flat guard (makes this file directly exportable;
+// drone.scad pulls the modules in with `use`, so this does not leak there).
+propeller_guard();

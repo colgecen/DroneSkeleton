@@ -34,10 +34,11 @@ module rail_support()   { include <rail-support.scad>; }
 module grommet()        { include <rail-support-grommet.scad>; }
 module rail()           { include <rail.scad>; }
 
-// propeller-guard.scad exports a ready-made `propeller_guard()` module (the
-// STL already carries its own placement transform), so it is pulled in at
-// top level instead of being wrapped like the bare-polyhedron parts above.
-include <propeller-guard.scad>;
+// propeller-guard.scad exports ready-made `propeller_guard()` /
+// `propeller_guard_wall()` modules (the STL already carries its own
+// placement transform), so it is pulled in at top level with `use`
+// instead of being wrapped like the bare-polyhedron parts above.
+use <propeller-guard.scad>;
 
 // ---- configuration ---------------------------------------------------------
 rail_offset    = 45;       // X offset for the two front/back rails
